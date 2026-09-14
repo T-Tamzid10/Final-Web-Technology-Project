@@ -11,36 +11,36 @@
 
     <title>DineEase - Restaurant</title>
 
-    <!-- External CSS -->
-    <link rel="stylesheet" href="customer.css">
+  
+    <link rel="stylesheet" href="../View/customer.css">
 </head>
 
 <body>
 
-    <!-- ================= NAVBAR ================= -->
+  
 
     <header class="navbar">
 
         <div class="logo">
-            <a href="index.php">Dine<span>Ease</span></a>
+            <a href="../Controller/CustomerController.php?action=dashboard">Dine<span>Ease</span></a>
         </div>
 
         <nav>
             <ul class="nav-links">
-                <li><a href="index.php" class="active">Home</a></li>
-                <li><a href="menu.php">Menu</a></li>
-                <li><a href="reservations.php">Reservation</a></li>
-                <li><a href="orders.php">My Orders</a></li>
+                <li><a href="../Controller/CustomerController.php?action=dashboard" class="active">Home</a></li>
+                <li><a href="../Controller/FoodController.php?action=menu">Menu</a></li>
+                <li><a href="../Controller/ReservationController.php?action=index">Reservation</a></li>
+                <li><a href="../Controller/OrderController.php?action=history">My Orders</a></li>
             </ul>
         </nav>
 
         <div class="nav-actions">
-            <a href="cart.php" class="cart-btn">
+            <a href="../Controller/CartController.php?action=index" class="cart-btn">
                 🛒 Cart
                 <span id="cart-count">0</span>
             </a>
 
-            <a href="profile.php" class="profile-btn">
+            <a href="../Controller/CustomerController.php?action=profile" class="profile-btn">
                 👤 Profile
             </a>
         </div>
@@ -72,11 +72,11 @@
 
                 <div class="hero-buttons">
 
-                    <a href="menu.php" class="btn primary-btn">
+                    <a href="../Controller/FoodController.php?action=menu" class="btn primary-btn">
                         Explore Menu
                     </a>
 
-                    <a href="reservations.php" class="btn secondary-btn">
+                    <a href="../Controller/ReservationController.php?action=index" class="btn secondary-btn">
                         Reserve a Table
                     </a>
 
@@ -103,37 +103,37 @@
 
         <div class="category-container">
 
-            <a href="menu.php?category=appetizer" class="category-card">
+            <a href="../Controller/FoodController.php?action=menu" class="category-card">
                 <div class="category-icon">🥗</div>
                 <h3>Appetizers</h3>
                 <p>Start your meal with delicious appetizers.</p>
             </a>
 
-            <a href="menu.php?category=main-course" class="category-card">
+            <a href="../Controller/FoodController.php?action=menu" class="category-card">
                 <div class="category-icon">🍽️</div>
                 <h3>Main Course</h3>
                 <p>Enjoy our delicious main dishes.</p>
             </a>
 
-            <a href="menu.php?category=pizza" class="category-card">
+            <a href="../Controller/FoodController.php?action=menu" class="category-card">
                 <div class="category-icon">🍕</div>
                 <h3>Pizza</h3>
                 <p>Freshly prepared delicious pizzas.</p>
             </a>
 
-            <a href="menu.php?category=burger" class="category-card">
+            <a href="../Controller/FoodController.php?action=menu" class="category-card">
                 <div class="category-icon">🍔</div>
                 <h3>Burgers</h3>
                 <p>Juicy burgers prepared with fresh ingredients.</p>
             </a>
 
-            <a href="menu.php?category=dessert" class="category-card">
+            <a href="../Controller/FoodController.php?action=menu" class="category-card">
                 <div class="category-icon">🍰</div>
                 <h3>Desserts</h3>
                 <p>Sweet treats to finish your meal.</p>
             </a>
 
-            <a href="menu.php?category=drinks" class="category-card">
+            <a href="../Controller/FoodController.php?action=menu" class="category-card">
                 <div class="category-icon">🥤</div>
                 <h3>Drinks</h3>
                 <p>Refreshing drinks for every occasion.</p>
@@ -190,12 +190,7 @@
                             ৳350
                         </strong>
 
-                        <button
-                            class="add-cart"
-                            data-name="Classic Beef Burger"
-                            data-price="350">
-                            Add to Cart
-                        </button>
+                        <a class="btn primary-btn" href="../Controller/FoodController.php?action=menu">Order Now</a>
 
                     </div>
 
@@ -231,12 +226,7 @@
                             ৳650
                         </strong>
 
-                        <button
-                            class="add-cart"
-                            data-name="Chicken Pizza"
-                            data-price="650">
-                            Add to Cart
-                        </button>
+                        <a class="btn primary-btn" href="../Controller/FoodController.php?action=menu">Order Now</a>
 
                     </div>
 
@@ -272,12 +262,7 @@
                             ৳450
                         </strong>
 
-                        <button
-                            class="add-cart"
-                            data-name="Creamy Chicken Pasta"
-                            data-price="450">
-                            Add to Cart
-                        </button>
+                        <a class="btn primary-btn" href="../Controller/FoodController.php?action=menu">Order Now</a>
 
                     </div>
 
@@ -313,12 +298,7 @@
                             ৳850
                         </strong>
 
-                        <button
-                            class="add-cart"
-                            data-name="Grilled Beef Steak"
-                            data-price="850">
-                            Add to Cart
-                        </button>
+                        <a class="btn primary-btn" href="../Controller/FoodController.php?action=menu">Order Now</a>
 
                     </div>
 
@@ -331,7 +311,7 @@
 
         <div class="view-menu">
 
-            <a href="menu.php" class="btn primary-btn">
+            <a href="../Controller/FoodController.php?action=menu" class="btn primary-btn">
                 View Full Menu
             </a>
 
@@ -438,7 +418,7 @@
                 Reserve your table in advance.
             </p>
 
-            <a href="reservations.php" class="btn secondary-btn">
+            <a href="../Controller/ReservationController.php?action=index" class="btn secondary-btn">
                 Make a Reservation
             </a>
 
@@ -469,10 +449,10 @@
 
                 <h3>Quick Links</h3>
 
-                <a href="index.php">Home</a>
-                <a href="menu.php">Menu</a>
-                <a href="reservations.php">Reservation</a>
-                <a href="orders.php">My Orders</a>
+                <a href="../Controller/CustomerController.php?action=dashboard">Home</a>
+                <a href="../Controller/FoodController.php?action=menu">Menu</a>
+                <a href="../Controller/ReservationController.php?action=index">Reservation</a>
+                <a href="../Controller/OrderController.php?action=history">My Orders</a>
 
             </div>
 
@@ -481,9 +461,9 @@
 
                 <h3>Customer Service</h3>
 
-                <a href="profile.php">My Account</a>
-                <a href="orders.php">Order History</a>
-                <a href="cart.php">Shopping Cart</a>
+                <a href="../Controller/CustomerController.php?action=profile">My Account</a>
+                <a href="../Controller/OrderController.php?action=history">Order History</a>
+                <a href="../Controller/CartController.php?action=index">Shopping Cart</a>
 
             </div>
 
@@ -513,7 +493,7 @@
 
 
     <!-- External JavaScript -->
-    <script src=".. /Controller/customer.js"></script>
+    <script src="../Controller/customer.js"></script>
 
 </body>
 </html>

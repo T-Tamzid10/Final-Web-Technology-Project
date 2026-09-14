@@ -16,11 +16,7 @@
 
     <title>DineEase - Reservations</title>
 
-    <link
-        rel="stylesheet"
-        href="customer.css"
-    >
-
+   <link rel="stylesheet" href="../View/customer.css">
 </head>
 
 <body>
@@ -32,7 +28,7 @@
 
     <div class="logo">
 
-        <a href="index.php">
+        <a href="../Controller/CustomerController.php?action=dashboard">
             Dine<span>Ease</span>
         </a>
 
@@ -44,20 +40,20 @@
         <ul class="nav-links">
 
             <li>
-                <a href="index.php">
+                <a href="../Controller/CustomerController.php?action=dashboard">
                     Home
                 </a>
             </li>
 
             <li>
-                <a href="menu.php">
+                <a href="../Controller/FoodController.php?action=menu">
                     Menu
                 </a>
             </li>
 
             <li>
                 <a
-                    href="reservations.php"
+                    href="../Controller/ReservationController.php?action=index"
                     class="active">
 
                     Reservation
@@ -66,7 +62,7 @@
             </li>
 
             <li>
-                <a href="orders.php">
+                <a href="../Controller/OrderController.php?action=history">
                     My Orders
                 </a>
             </li>
@@ -79,7 +75,7 @@
     <div class="nav-actions">
 
         <a
-            href="cart.php"
+            href="../Controller/CartController.php?action=index"
             class="cart-btn">
 
             🛒 Cart
@@ -91,7 +87,7 @@
         </a>
 
         <a
-            href="profile.php"
+            href="../Controller/CustomerController.php?action=profile"
             class="profile-btn">
 
             👤 Profile
@@ -138,7 +134,7 @@
             </p>
 
 
-            <form id="reservation-form">
+            <form id="reservation-form" method="POST" action="../Controller/ReservationController.php?action=create">
 
 
                 <div class="form-group">
@@ -149,6 +145,7 @@
 
                     <input
                         type="text"
+                        name="name"
                         placeholder="Enter your name"
                         required
                     >
@@ -166,6 +163,7 @@
 
                         <input
                             type="date"
+                            name="date"
                             required
                         >
 
@@ -180,6 +178,7 @@
 
                         <input
                             type="time"
+                            name="time"
                             required
                         >
 
@@ -194,37 +193,37 @@
                         Number of Guests
                     </label>
 
-                    <select required>
+                    <select name="guests" required>
 
                         <option value="">
                             Select guests
                         </option>
 
-                        <option>
+                        <option value="1">
                             1 Guest
                         </option>
 
-                        <option>
+                        <option value="2">
                             2 Guests
                         </option>
 
-                        <option>
+                        <option value="3">
                             3 Guests
                         </option>
 
-                        <option>
+                        <option value="4">
                             4 Guests
                         </option>
 
-                        <option>
+                        <option value="5">
                             5 Guests
                         </option>
 
-                        <option>
+                        <option value="6">
                             6 Guests
                         </option>
 
-                        <option>
+                        <option value="7">
                             7+ Guests
                         </option>
 
@@ -239,7 +238,7 @@
                         Special Request
                     </label>
 
-                    <textarea
+                    <textarea name="special_request"
                         rows="4"
                         placeholder="Any special request?"
                     ></textarea>

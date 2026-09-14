@@ -19,7 +19,7 @@ $food_id = $_GET['id'] ?? 1;
 
     <title>DineEase - Food Details</title>
 
-    <link rel="stylesheet" href="../css/customer.css">
+    <link rel="stylesheet" href="../View/customer.css">
 
 </head>
 
@@ -31,7 +31,7 @@ $food_id = $_GET['id'] ?? 1;
 <header class="navbar">
 
     <div class="logo">
-        <a href="index.php">Dine<span>Ease</span></a>
+        <a href="../Controller/CustomerController.php?action=dashboard">Dine<span>Ease</span></a>
     </div>
 
     <nav>
@@ -39,19 +39,19 @@ $food_id = $_GET['id'] ?? 1;
         <ul class="nav-links">
 
             <li>
-                <a href="index.php">Home</a>
+                <a href="../Controller/CustomerController.php?action=dashboard">Home</a>
             </li>
 
             <li>
-                <a href="menu.php" class="active">Menu</a>
+                <a href="../Controller/FoodController.php?action=menu" class="active">Menu</a>
             </li>
 
             <li>
-                <a href="reservations.php">Reservation</a>
+                <a href="../Controller/ReservationController.php?action=index">Reservation</a>
             </li>
 
             <li>
-                <a href="orders.php">My Orders</a>
+                <a href="../Controller/OrderController.php?action=history">My Orders</a>
             </li>
 
         </ul>
@@ -60,12 +60,12 @@ $food_id = $_GET['id'] ?? 1;
 
     <div class="nav-actions">
 
-        <a href="cart.php" class="cart-btn">
+        <a href="../Controller/CartController.php?action=index" class="cart-btn">
             🛒 Cart
             <span id="cart-count">0</span>
         </a>
 
-        <a href="profile.php" class="profile-btn">
+        <a href="../Controller/CustomerController.php?action=profile" class="profile-btn">
             👤 Profile
         </a>
 
@@ -86,8 +86,8 @@ $food_id = $_GET['id'] ?? 1;
         <div class="food-details-image">
 
             <img
-                src="../image/burger.jpg"
-                alt="Classic Beef Burger"
+                src="<?= htmlspecialchars($food['image'] ?? '') ?>"
+                alt="<?= htmlspecialchars($food['food_name'] ?? '') ?>"
             >
 
         </div>
@@ -98,11 +98,11 @@ $food_id = $_GET['id'] ?? 1;
         <div class="food-details-info">
 
             <span class="food-category">
-                BURGER
+                <?= htmlspecialchars(strtoupper($food['category_name'] ?? '')) ?>
             </span>
 
             <h1>
-                Classic Beef Burger
+                <?= htmlspecialchars($food['food_name'] ?? '') ?>
             </h1>
 
             <div class="rating">
@@ -111,11 +111,11 @@ $food_id = $_GET['id'] ?? 1;
             </div>
 
             <h2 class="details-price">
-                ৳350
+                ৳<?= htmlspecialchars($food['price'] ?? 0) ?>
             </h2>
 
             <p>
-                Our Classic Beef Burger is prepared with
+                Our <?= htmlspecialchars($food['food_name'] ?? '') ?> is prepared with
                 a juicy beef patty, fresh lettuce, tomato,
                 cheese and our special homemade sauce.
             </p>
@@ -174,17 +174,15 @@ $food_id = $_GET['id'] ?? 1;
 
             <!-- Add Cart -->
 
-            <button
-                class="details-add-cart"
-                id="details-add-cart">
-
-                Add to Cart
-
-            </button>
+            <form method="POST" action="../Controller/CartController.php?action=add">
+                <input type="hidden" name="food_id" value="<?= (int)$food['food_id'] ?>">
+                <input type="number" name="quantity" value="1" min="1" max="20">
+                <button type="submit" class="details-add-cart">Add to Cart</button>
+            </form>
 
 
             <a
-                href="menu.php"
+                href="../Controller/FoodController.php?action=menu"
                 class="back-menu">
 
                 ← Back to Menu
@@ -218,9 +216,9 @@ $food_id = $_GET['id'] ?? 1;
 
             <h3>Quick Links</h3>
 
-            <a href="index.php">Home</a>
-            <a href="menu.php">Menu</a>
-            <a href="cart.php">Cart</a>
+            <a href="../Controller/CustomerController.php?action=dashboard">Home</a>
+            <a href="../Controller/FoodController.php?action=menu">Menu</a>
+            <a href="../Controller/CartController.php?action=index">Cart</a>
 
         </div>
 
@@ -228,9 +226,9 @@ $food_id = $_GET['id'] ?? 1;
 
             <h3>Customer</h3>
 
-            <a href="profile.php">Profile</a>
-            <a href="orders.php">My Orders</a>
-            <a href="reservations.php">Reservations</a>
+            <a href="../Controller/CustomerController.php?action=profile">Profile</a>
+            <a href="../Controller/OrderController.php?action=history">My Orders</a>
+            <a href="../Controller/ReservationController.php?action=index">Reservations</a>
 
         </div>
 

@@ -15,11 +15,7 @@
     >
 
     <title>DineEase - My Orders</title>
-
-    <link
-        rel="stylesheet"
-        href="customer.css"
-    >
+<link rel="stylesheet" href="../View/customer.css">
 
 </head>
 
@@ -32,7 +28,7 @@
 
     <div class="logo">
 
-        <a href="index.php">
+        <a href="../Controller/CustomerController.php?action=dashboard">
             Dine<span>Ease</span>
         </a>
 
@@ -43,26 +39,26 @@
         <ul class="nav-links">
 
             <li>
-                <a href="index.php">
+                <a href="../Controller/CustomerController.php?action=dashboard">
                     Home
                 </a>
             </li>
 
             <li>
-                <a href="menu.php">
+                <a href="../Controller/FoodController.php?action=menu">
                     Menu
                 </a>
             </li>
 
             <li>
-                <a href="reservations.php">
+                <a href="../Controller/ReservationController.php?action=index">
                     Reservation
                 </a>
             </li>
 
             <li>
                 <a
-                    href="orders.php"
+                    href="../Controller/OrderController.php?action=history"
                     class="active">
                     My Orders
                 </a>
@@ -75,12 +71,12 @@
 
     <div class="nav-actions">
 
-        <a href="cart.php" class="cart-btn">
+        <a href="../Controller/CartController.php?action=index" class="cart-btn">
             🛒 Cart
             <span id="cart-count">0</span>
         </a>
 
-        <a href="profile.php" class="profile-btn">
+        <a href="../Controller/CustomerController.php?action=profile" class="profile-btn">
             👤 Profile
         </a>
 
@@ -109,257 +105,14 @@
 <section class="orders-section">
 
     <div class="orders-container">
-
-
-        <!-- CURRENT ORDER -->
-
-        <div class="order-card">
-
-            <div class="order-header">
-
-                <div>
-
-                    <h3>
-                        Order #DE1001
-                    </h3>
-
-                    <p>
-                        August 19, 2026
-                    </p>
-
-                </div>
-
-                <span class="order-status processing">
-                    Processing
-                </span>
-
-            </div>
-
-
-            <div class="order-body">
-
-                <div class="order-food">
-
-                    <img
-                        src="../image/burger.jpg"
-                        alt="Burger"
-                    >
-
-                    <div>
-
-                        <h4>
-                            Classic Beef Burger
-                        </h4>
-
-                        <p>
-                            Quantity: 1
-                        </p>
-
-                    </div>
-
-                    <strong>
-                        ৳350
-                    </strong>
-
-                </div>
-
-
-                <div class="order-food">
-
-                    <img
-                        src="../image/pizza.jpg"
-                        alt="Pizza"
-                    >
-
-                    <div>
-
-                        <h4>
-                            Chicken Pizza
-                        </h4>
-
-                        <p>
-                            Quantity: 1
-                        </p>
-
-                    </div>
-
-                    <strong>
-                        ৳650
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-            <div class="order-footer">
-
-                <strong>
-                    Total: ৳1110
-                </strong>
-
-                <a
-                    href="#"
-                    class="details-btn">
-
-                    Track Order
-
-                </a>
-
-            </div>
-
-        </div>
-
-
-        <!-- COMPLETED ORDER -->
-
-        <div class="order-card">
-
-            <div class="order-header">
-
-                <div>
-
-                    <h3>
-                        Order #DE0987
-                    </h3>
-
-                    <p>
-                        August 15, 2026
-                    </p>
-
-                </div>
-
-                <span class="order-status completed">
-                    Completed
-                </span>
-
-            </div>
-
-
-            <div class="order-body">
-
-                <div class="order-food">
-
-                    <img
-                        src="../image/pasta.jpg"
-                        alt="Pasta"
-                    >
-
-                    <div>
-
-                        <h4>
-                            Creamy Chicken Pasta
-                        </h4>
-
-                        <p>
-                            Quantity: 2
-                        </p>
-
-                    </div>
-
-                    <strong>
-                        ৳900
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-            <div class="order-footer">
-
-                <strong>
-                    Total: ৳960
-                </strong>
-
-                <a
-                    href="#"
-                    class="details-btn">
-
-                    View Details
-
-                </a>
-
-            </div>
-
-        </div>
-
-
-        <!-- CANCELLED ORDER -->
-
-        <div class="order-card">
-
-            <div class="order-header">
-
-                <div>
-
-                    <h3>
-                        Order #DE0945
-                    </h3>
-
-                    <p>
-                        August 10, 2026
-                    </p>
-
-                </div>
-
-                <span class="order-status cancelled">
-                    Cancelled
-                </span>
-
-            </div>
-
-
-            <div class="order-body">
-
-                <div class="order-food">
-
-                    <img
-                        src="../image/steak.jpg"
-                        alt="Steak"
-                    >
-
-                    <div>
-
-                        <h4>
-                            Grilled Beef Steak
-                        </h4>
-
-                        <p>
-                            Quantity: 1
-                        </p>
-
-                    </div>
-
-                    <strong>
-                        ৳850
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-            <div class="order-footer">
-
-                <strong>
-                    Total: ৳910
-                </strong>
-
-                <a
-                    href="menu.php"
-                    class="details-btn">
-
-                    Order Again
-
-                </a>
-
-            </div>
-
-        </div>
-
-
-    </div>
+<?php if (empty($orders)): ?><p>No orders found.</p><?php endif; ?>
+<?php foreach (($orders ?? []) as $order): ?>
+<div class="order-card">
+<div class="order-header"><div><h3>Order #<?= (int)$order['order_id'] ?></h3><p><?= htmlspecialchars($order['created_at'] ?? '') ?></p></div><span class="order-status <?= htmlspecialchars($order['status'] ?? '') ?>"><?= htmlspecialchars(ucfirst($order['status'] ?? '')) ?></span></div>
+<div class="order-footer"><strong>Total: ৳<?= htmlspecialchars($order['total_amount'] ?? 0) ?></strong><a href="../Controller/OrderController.php?action=details&id=<?= (int)$order['order_id'] ?>" class="details-btn">View Details</a><?php if (in_array($order['status'] ?? '', ['pending','processing','preparing','ready'])): ?><a href="../Controller/OrderController.php?action=track&id=<?= (int)$order['order_id'] ?>" class="details-btn">Track Order</a><?php endif; ?></div>
+</div>
+<?php endforeach; ?>
+</div>
 
 </section>
 

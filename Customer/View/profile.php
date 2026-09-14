@@ -15,24 +15,19 @@
     >
 
     <title>DineEase - My Profile</title>
-
-    <link
-        rel="stylesheet"
-        href="customer.css"
-    >
-
+<link rel="stylesheet" href="../View/customer.css">
 </head>
 
 <body>
 
 
-<!-- NAVBAR -->
+
 
 <header class="navbar">
 
     <div class="logo">
 
-        <a href="index.php">
+        <a href="../Controller/CustomerController.php?action=dashboard">
             Dine<span>Ease</span>
         </a>
 
@@ -44,25 +39,25 @@
         <ul class="nav-links">
 
             <li>
-                <a href="index.php">
+                <a href="../Controller/CustomerController.php?action=dashboard">
                     Home
                 </a>
             </li>
 
             <li>
-                <a href="menu.php">
+                <a href="../Controller/FoodController.php?action=menu">
                     Menu
                 </a>
             </li>
 
             <li>
-                <a href="reservations.php">
+                <a href="../Controller/ReservationController.php?action=index">
                     Reservation
                 </a>
             </li>
 
             <li>
-                <a href="orders.php">
+                <a href="../Controller/OrderController.php?action=history">
                     My Orders
                 </a>
             </li>
@@ -75,7 +70,7 @@
     <div class="nav-actions">
 
         <a
-            href="cart.php"
+            href="../Controller/CartController.php?action=index"
             class="cart-btn">
 
             🛒 Cart
@@ -87,7 +82,7 @@
         </a>
 
         <a
-            href="profile.php"
+            href="../Controller/CustomerController.php?action=profile"
             class="profile-btn">
 
             👤 Profile
@@ -99,14 +94,14 @@
 </header>
 
 
-<!-- PROFILE -->
+
 
 <section class="profile-section">
 
     <div class="profile-container">
 
 
-        <!-- PROFILE SIDEBAR -->
+       
 
         <aside class="profile-sidebar">
 
@@ -142,7 +137,7 @@
                 </a>
 
                 <a
-                    href="orders.php"
+                    href="../Controller/OrderController.php?action=history"
                     class="profile-menu-item">
 
                     📦 My Orders
@@ -150,7 +145,7 @@
                 </a>
 
                 <a
-                    href="reservations.php"
+                    href="../Controller/ReservationController.php?action=index"
                     class="profile-menu-item">
 
                     🪑 Reservations
@@ -158,7 +153,7 @@
                 </a>
 
                 <a
-                    href="#"
+                    href="../../Login/Controller/LogoutController.php"
                     class="profile-menu-item logout-link">
 
                     🚪 Logout
@@ -170,12 +165,12 @@
         </aside>
 
 
-        <!-- PROFILE CONTENT -->
+        
 
         <main class="profile-content">
 
 
-            <!-- PERSONAL INFORMATION -->
+          
 
             <div
                 class="profile-panel"
@@ -205,7 +200,7 @@
                 </div>
 
 
-                <form id="profile-form">
+                <form id="profile-form" method="POST" action="../Controller/CustomerController.php?action=updateProfile">
 
 
                     <div class="form-row">
@@ -218,8 +213,7 @@
 
                             <input
                                 type="text"
-                                value="Toufiq Ahammed"
-                                disabled
+                                name="name" value="<?= htmlspecialchars($customer['name'] ?? '') ?>"
                             >
 
                         </div>
@@ -233,8 +227,7 @@
 
                             <input
                                 type="email"
-                                value="customer@example.com"
-                                disabled
+                                name="email" value="<?= htmlspecialchars($customer['email'] ?? '') ?>"
                             >
 
                         </div>
@@ -252,8 +245,7 @@
 
                             <input
                                 type="text"
-                                value="+880 1XXX-XXXXXX"
-                                disabled
+                                name="phone" value="<?= htmlspecialchars($customer['phone'] ?? '') ?>"
                             >
 
                         </div>
@@ -267,8 +259,7 @@
 
                             <input
                                 type="date"
-                                value="2000-01-01"
-                                disabled
+                                name="date_of_birth" value="<?= htmlspecialchars($customer['date_of_birth'] ?? '') ?>"
                             >
 
                         </div>
@@ -304,7 +295,7 @@
             </div>
 
 
-            <!-- PASSWORD -->
+          
 
             <div
                 class="profile-panel"
@@ -327,7 +318,7 @@
                 </div>
 
 
-                <form>
+                <form method="POST" action="../Controller/CustomerController.php?action=changePassword">
 
                     <div class="form-group">
 
@@ -337,7 +328,7 @@
 
                         <input
                             type="password"
-                            placeholder="Current password"
+                            name="current_password" placeholder="Current password" required
                         >
 
                     </div>
@@ -351,7 +342,7 @@
 
                         <input
                             type="password"
-                            placeholder="New password"
+                            name="new_password" placeholder="New password" required
                         >
 
                     </div>
@@ -365,7 +356,7 @@
 
                         <input
                             type="password"
-                            placeholder="Confirm new password"
+                            name="confirm_password" placeholder="Confirm new password" required
                         >
 
                     </div>

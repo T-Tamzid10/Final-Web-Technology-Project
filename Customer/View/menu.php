@@ -11,7 +11,7 @@
 
     <title>DineEase - Menu</title>
 
-    <link rel="stylesheet" href="customer.css">
+    <link rel="stylesheet" href="../View/customer.css">
 </head>
 
 <body>
@@ -21,26 +21,26 @@
 <header class="navbar">
 
     <div class="logo">
-        <a href="index.php">Dine<span>Ease</span></a>
+        <a href="../Controller/CustomerController.php?action=dashboard">Dine<span>Ease</span></a>
     </div>
 
     <nav>
         <ul class="nav-links">
-            <li><a href="index.php">Home</a></li>
-            <li><a href="menu.php" class="active">Menu</a></li>
-            <li><a href="reservations.php">Reservation</a></li>
-            <li><a href="orders.php">My Orders</a></li>
+            <li><a href="../Controller/CustomerController.php?action=dashboard">Home</a></li>
+            <li><a href="../Controller/FoodController.php?action=menu" class="active">Menu</a></li>
+            <li><a href="../Controller/ReservationController.php?action=index">Reservation</a></li>
+            <li><a href="../Controller/OrderController.php?action=history">My Orders</a></li>
         </ul>
     </nav>
 
     <div class="nav-actions">
 
-        <a href="cart.php" class="cart-btn">
+        <a href="../Controller/CartController.php?action=index" class="cart-btn">
             🛒 Cart
             <span id="cart-count">0</span>
         </a>
 
-        <a href="profile.php" class="profile-btn">
+        <a href="../Controller/CustomerController.php?action=profile" class="profile-btn">
             👤 Profile
         </a>
 
@@ -68,17 +68,19 @@
 
     <div class="menu-tools">
 
-        <div class="search-box">
+        <form class="search-box" method="GET" action="../Controller/FoodController.php">
+<input type="hidden" name="action" value="menu">
 
             <input
                 type="text"
-                id="food-search"
+                name="search" id="food-search"
                 placeholder="Search food..."
             >
 
             <button id="search-btn">
                 🔍 Search
             </button>
+</form>
 
         </div>
 
@@ -89,25 +91,12 @@
                 All
             </button>
 
-            <button class="filter-btn" data-category="burger">
-                Burgers
-            </button>
-
-            <button class="filter-btn" data-category="pizza">
-                Pizza
-            </button>
-
-            <button class="filter-btn" data-category="main">
-                Main Course
-            </button>
-
-            <button class="filter-btn" data-category="appetizer">
-                Appetizers
-            </button>
-
-            <button class="filter-btn" data-category="dessert">
-                Desserts
-            </button>
+            <?php foreach (($categories ?? []) as $category): ?>
+                <a class="filter-btn"
+                   href="../Controller/FoodController.php?action=menu&category=<?= (int)$category['category_id'] ?>">
+                    <?= htmlspecialchars($category['category_name'] ?? '') ?>
+                </a>
+            <?php endforeach; ?>
 
         </div>
 
@@ -117,215 +106,12 @@
     <!-- ================= FOOD GRID ================= -->
 
     <div class="menu-grid">
-
-
-        <!-- Burger -->
-
-        <div class="menu-food-card" data-category="burger">
-
-            <img src="../image/burger.jpg" alt="Classic Beef Burger">
-
-            <div class="menu-food-info">
-
-                <span>Burger</span>
-
-                <h3>Classic Beef Burger</h3>
-
-                <p>
-                    Juicy beef patty with cheese, lettuce,
-                    tomato and special sauce.
-                </p>
-
-                <div class="menu-price-row">
-
-                    <strong>৳350</strong>
-
-                    <a
-                        href="food-details.php?id=1"
-                        class="details-btn">
-                        Details
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- Pizza -->
-
-        <div class="menu-food-card" data-category="pizza">
-
-            <img src="../image/pizza.jpg" alt="Chicken Pizza">
-
-            <div class="menu-food-info">
-
-                <span>Pizza</span>
-
-                <h3>Chicken Pizza</h3>
-
-                <p>
-                    Fresh chicken, mozzarella cheese,
-                    vegetables and special sauce.
-                </p>
-
-                <div class="menu-price-row">
-
-                    <strong>৳650</strong>
-
-                    <a
-                        href="food-details.php?id=2"
-                        class="details-btn">
-                        Details
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- Pasta -->
-
-        <div class="menu-food-card" data-category="main">
-
-            <img src="../image/pasta.jpg" alt="Chicken Pasta">
-
-            <div class="menu-food-info">
-
-                <span>Main Course</span>
-
-                <h3>Creamy Chicken Pasta</h3>
-
-                <p>
-                    Creamy pasta with chicken, herbs
-                    and our special sauce.
-                </p>
-
-                <div class="menu-price-row">
-
-                    <strong>৳450</strong>
-
-                    <a
-                        href="food-details.php?id=3"
-                        class="details-btn">
-                        Details
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- Steak -->
-
-        <div class="menu-food-card" data-category="main">
-
-            <img src="../image/steak.jpg" alt="Grilled Steak">
-
-            <div class="menu-food-info">
-
-                <span>Main Course</span>
-
-                <h3>Grilled Beef Steak</h3>
-
-                <p>
-                    Tender grilled beef steak with
-                    vegetables and sauce.
-                </p>
-
-                <div class="menu-price-row">
-
-                    <strong>৳850</strong>
-
-                    <a
-                        href="food-details.php?id=4"
-                        class="details-btn">
-                        Details
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- Salad -->
-
-        <div class="menu-food-card" data-category="appetizer">
-
-            <img src="../image/salad.jpg" alt="Fresh Salad">
-
-            <div class="menu-food-info">
-
-                <span>Appetizer</span>
-
-                <h3>Fresh Garden Salad</h3>
-
-                <p>
-                    Fresh vegetables with lettuce,
-                    cucumber, tomato and dressing.
-                </p>
-
-                <div class="menu-price-row">
-
-                    <strong>৳250</strong>
-
-                    <a
-                        href="food-details.php?id=5"
-                        class="details-btn">
-                        Details
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- Dessert -->
-
-        <div class="menu-food-card" data-category="dessert">
-
-            <img src="../image/dessert.jpg" alt="Chocolate Cake">
-
-            <div class="menu-food-info">
-
-                <span>Dessert</span>
-
-                <h3>Chocolate Cake</h3>
-
-                <p>
-                    Soft chocolate cake with rich
-                    chocolate cream.
-                </p>
-
-                <div class="menu-price-row">
-
-                    <strong>৳280</strong>
-
-                    <a
-                        href="food-details.php?id=6"
-                        class="details-btn">
-                        Details
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
+<?php foreach (($foods ?? []) as $food): ?>
+<div class="menu-food-card" data-category="<?= htmlspecialchars(strtolower($food['category_name'] ?? '')) ?>">
+<img src="<?= htmlspecialchars($food['image'] ?? '') ?>" alt="<?= htmlspecialchars($food['food_name'] ?? '') ?>">
+<div class="menu-food-info"><span><?= htmlspecialchars($food['category_name'] ?? '') ?></span><h3><?= htmlspecialchars($food['food_name'] ?? '') ?></h3><p><?= htmlspecialchars($food['description'] ?? '') ?></p><div class="menu-price-row"><strong>৳<?= htmlspecialchars($food['price'] ?? 0) ?></strong><a href="../Controller/FoodController.php?action=details&id=<?= (int)$food['food_id'] ?>" class="details-btn">Details</a></div></div></div>
+<?php endforeach; ?>
+</div>
 
 <!-- ================= FOOTER ================= -->
 
@@ -348,10 +134,10 @@
 
             <h3>Quick Links</h3>
 
-            <a href="index.php">Home</a>
-            <a href="menu.php">Menu</a>
-            <a href="reservations.php">Reservation</a>
-            <a href="orders.php">My Orders</a>
+            <a href="../Controller/CustomerController.php?action=dashboard">Home</a>
+            <a href="../Controller/FoodController.php?action=menu">Menu</a>
+            <a href="../Controller/ReservationController.php?action=index">Reservation</a>
+            <a href="../Controller/OrderController.php?action=history">My Orders</a>
 
         </div>
 
@@ -359,9 +145,9 @@
 
             <h3>Customer</h3>
 
-            <a href="cart.php">Shopping Cart</a>
-            <a href="profile.php">My Profile</a>
-            <a href="orders.php">Order History</a>
+            <a href="../Controller/CartController.php?action=index">Shopping Cart</a>
+            <a href="../Controller/CustomerController.php?action=profile">My Profile</a>
+            <a href="../Controller/OrderController.php?action=history">Order History</a>
 
         </div>
 

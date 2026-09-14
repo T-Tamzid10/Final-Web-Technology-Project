@@ -12,7 +12,7 @@
 
     <title>DineEase - Cart</title>
 
-    <link rel="stylesheet" href="customer.css">
+    <link rel="stylesheet" href="../View/customer.css">
 
 </head>
 
@@ -24,7 +24,7 @@
 <header class="navbar">
 
     <div class="logo">
-        <a href="index.php">
+        <a href="../Controller/CustomerController.php?action=dashboard">
             Dine<span>Ease</span>
         </a>
     </div>
@@ -34,19 +34,19 @@
         <ul class="nav-links">
 
             <li>
-                <a href="index.php">Home</a>
+                <a href="../Controller/CustomerController.php?action=dashboard">Home</a>
             </li>
 
             <li>
-                <a href="menu.php">Menu</a>
+                <a href="../Controller/FoodController.php?action=menu">Menu</a>
             </li>
 
             <li>
-                <a href="reservations.php">Reservation</a>
+                <a href="../Controller/ReservationController.php?action=index">Reservation</a>
             </li>
 
             <li>
-                <a href="orders.php">My Orders</a>
+                <a href="../Controller/OrderController.php?action=history">My Orders</a>
             </li>
 
         </ul>
@@ -55,12 +55,12 @@
 
     <div class="nav-actions">
 
-        <a href="cart.php" class="cart-btn">
+        <a href="../Controller/CartController.php?action=index" class="cart-btn">
             🛒 Cart
             <span id="cart-count">0</span>
         </a>
 
-        <a href="profile.php" class="profile-btn">
+        <a href="../Controller/CustomerController.php?action=profile" class="profile-btn">
             👤 Profile
         </a>
 
@@ -88,108 +88,13 @@
         <!-- CART ITEMS -->
 
         <div class="cart-items">
+<?php if (empty($cartItems)): ?><p>Your cart is empty.</p><?php endif; ?>
+<?php foreach (($cartItems ?? []) as $item): ?>
+<div class="cart-item"><img src="<?= htmlspecialchars($item['image'] ?? '') ?>" alt="<?= htmlspecialchars($item['food_name'] ?? '') ?>"><div class="cart-item-info"><h3><?= htmlspecialchars($item['food_name'] ?? '') ?></h3><p>৳<?= htmlspecialchars($item['price'] ?? 0) ?> per item</p><form method="POST" action="../Controller/CartController.php?action=update"><input type="hidden" name="food_id" value="<?= (int)$item['food_id'] ?>"><input type="number" name="quantity" value="<?= (int)$item['quantity'] ?>" min="1"><button type="submit">Update</button></form></div><strong>৳<?= htmlspecialchars($item['item_total'] ?? 0) ?></strong><form method="POST" action="../Controller/CartController.php?action=remove"><input type="hidden" name="food_id" value="<?= (int)$item['food_id'] ?>"><button type="submit" class="remove-item">Remove</button></form></div>
+<?php endforeach; ?>
+</div>
 
-
-            <div class="cart-item">
-
-                <img
-                    src="../image/burger.jpg"
-                    alt="Burger"
-                >
-
-                <div class="cart-item-info">
-
-                    <h3>
-                        Classic Beef Burger
-                    </h3>
-
-                    <p>
-                        ৳350 per item
-                    </p>
-
-                    <div class="quantity-control">
-
-                        <button>
-                            −
-                        </button>
-
-                        <input
-                            type="number"
-                            value="1"
-                            min="1"
-                        >
-
-                        <button>
-                            +
-                        </button>
-
-                    </div>
-
-                </div>
-
-                <strong>
-                    ৳350
-                </strong>
-
-                <button class="remove-item">
-                    Remove
-                </button>
-
-            </div>
-
-
-            <div class="cart-item">
-
-                <img
-                    src="../image/pizza.jpg"
-                    alt="Pizza"
-                >
-
-                <div class="cart-item-info">
-
-                    <h3>
-                        Chicken Pizza
-                    </h3>
-
-                    <p>
-                        ৳650 per item
-                    </p>
-
-                    <div class="quantity-control">
-
-                        <button>
-                            −
-                        </button>
-
-                        <input
-                            type="number"
-                            value="1"
-                            min="1"
-                        >
-
-                        <button>
-                            +
-                        </button>
-
-                    </div>
-
-                </div>
-
-                <strong>
-                    ৳650
-                </strong>
-
-                <button class="remove-item">
-                    Remove
-                </button>
-
-            </div>
-
-
-        </div>
-
-
-        <!-- ORDER SUMMARY -->
+<!-- ORDER SUMMARY -->
 
         <div class="cart-summary">
 
@@ -203,9 +108,7 @@
                     Subtotal
                 </span>
 
-                <strong>
-                    ৳1000
-                </strong>
+                <strong>৳<?= htmlspecialchars($subtotal ?? 0) ?></strong>
 
             </div>
 
@@ -215,9 +118,7 @@
                     Delivery Fee
                 </span>
 
-                <strong>
-                    ৳60
-                </strong>
+                <strong>৳<?= htmlspecialchars($deliveryFee ?? 0) ?></strong>
 
             </div>
 
@@ -227,9 +128,7 @@
                     Tax
                 </span>
 
-                <strong>
-                    ৳50
-                </strong>
+                <strong>৳<?= htmlspecialchars($tax ?? 0) ?></strong>
 
             </div>
 
@@ -241,14 +140,12 @@
                     Total
                 </span>
 
-                <strong>
-                    ৳1110
-                </strong>
+                <strong>৳<?= htmlspecialchars($total ?? 0) ?></strong>
 
             </div>
 
             <a
-                href="checkout.php"
+                href="../Controller/OrderController.php?action=checkout"
                 class="checkout-btn">
 
                 Proceed to Checkout
@@ -256,7 +153,7 @@
             </a>
 
             <a
-                href="menu.php"
+                href="../Controller/FoodController.php?action=menu"
                 class="continue-shopping">
 
                 ← Continue Shopping

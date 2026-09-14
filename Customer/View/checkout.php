@@ -12,7 +12,7 @@
 
     <title>DineEase - Checkout</title>
 
-    <link rel="stylesheet" href="customer.css">
+   <link rel="stylesheet" href="../View/customer.css">
 
 </head>
 
@@ -25,7 +25,7 @@
 
     <div class="logo">
 
-        <a href="index.php">
+        <a href="../Controller/CustomerController.php?action=dashboard">
             Dine<span>Ease</span>
         </a>
 
@@ -36,19 +36,19 @@
         <ul class="nav-links">
 
             <li>
-                <a href="index.php">Home</a>
+                <a href="../Controller/CustomerController.php?action=dashboard">Home</a>
             </li>
 
             <li>
-                <a href="menu.php">Menu</a>
+                <a href="../Controller/FoodController.php?action=menu">Menu</a>
             </li>
 
             <li>
-                <a href="reservations.php">Reservation</a>
+                <a href="../Controller/ReservationController.php?action=index">Reservation</a>
             </li>
 
             <li>
-                <a href="orders.php">My Orders</a>
+                <a href="../Controller/OrderController.php?action=history">My Orders</a>
             </li>
 
         </ul>
@@ -57,12 +57,12 @@
 
     <div class="nav-actions">
 
-        <a href="cart.php" class="cart-btn">
+        <a href="../Controller/CartController.php?action=index" class="cart-btn">
             🛒 Cart
             <span id="cart-count">2</span>
         </a>
 
-        <a href="profile.php" class="profile-btn">
+        <a href="../Controller/CustomerController.php?action=profile" class="profile-btn">
             👤 Profile
         </a>
 
@@ -95,7 +95,7 @@
                 Customer Information
             </h2>
 
-            <form id="checkout-form">
+            <form id="checkout-form" method="POST" action="../Controller/OrderController.php?action=placeOrder">
 
                 <div class="form-row">
 
